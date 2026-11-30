@@ -151,8 +151,9 @@ def main():
     # cfg
     class_embedder = None
     if args.use_cfg:
-        # TODO: class embeder
-        class_embedder = ClassEmbedder(None)
+        # TODO (SOLVED): class embedder (must match the one built in train.py)
+        # embed_dim = UNet c_dim, n_classes = number of real labels (+1 uncond row added inside)
+        class_embedder = ClassEmbedder(embed_dim=args.unet_ch, n_classes=args.num_classes)
         
     # send to device
     unet = unet.to(device)
