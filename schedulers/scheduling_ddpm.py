@@ -45,8 +45,20 @@ class DDPMScheduler(nn.Module):
         if self.beta_schedule == 'linear':
             # This is the DDPM implementation
             betas = torch.linspace(self.beta_start, self.beta_end, self.num_train_timesteps) #Like np.linspace but returns torch objects. This is a tensor with shape (T,)
+        elif self.beta_schedule == 'cosine':
+            # TODO (SOLVED): cosine schedule from Nichol & Dhariwal (2021), Eq. 17
+            cosine_s = 0.008  # small offset so beta_0 is not too tiny
+            # t/T for t = 0..T (float64 to keep the ratios accurate)
+            ts = torch.arange(self.num_train_timesteps + 1, dtype=torch.float64) / self.num_train_timesteps
+            # f(t) = cos^2(((t/T + s) / (1 + s)) * pi/2)
+            f = torch.cos((ts + cosine_s) / (1 + cosine_s) * torch.pi / 2) ** 2
+            # abar_t = f(t) / f(0)
+            abar = f / f[0]
+            # beta_t = 1 - abar_t / abar_{t-1}, clipped at 0.999 to avoid singularities near t = T
+            betas = (1 - abar[1:] / abar[:-1]).clamp(max=0.999).float()
         else: #For other type of scheduler.
             raise NotImplementedError
+        
         self.register_buffer("betas", betas)
          
         # TODO (SOLVED): calculate alphas
