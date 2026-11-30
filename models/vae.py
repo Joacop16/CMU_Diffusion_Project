@@ -32,9 +32,11 @@ class VAE(nn.Module):
 
     @torch.no_grad()
     def encode(self, x):
-        # TODO: Implemente the encode function transforms images into a sampled vector from
-        h = None
-        moments = None 
+        # TODO (SOLVED): Implemente the encode function transforms images into a sampled vector from
+        # Encoder maps image x [B,3,128,128] to features h [B,2*z_ch,32,32]
+        h = self.encoder(x)
+        # 1x1 conv gives the posterior parameters (mean and logvar stacked on channels)
+        moments = self.quant_conv(h)
         
         # sample from Gaussian using re-parameterization trick
         posterior = DiagonalGaussianDistribution(moments)
@@ -43,9 +45,11 @@ class VAE(nn.Module):
 
     @torch.no_grad()
     def decode(self, z):
-        # TODO: reconstruct images from latent
-        z = None 
-        dec = None
+        # TODO (SOLVED): reconstruct images from latent
+        # 1x1 conv maps the latent back to the decoder's z_channels
+        z = self.post_quant_conv(z)
+        # Decoder upsamples z [B,3,32,32] back to an image [B,3,128,128]
+        dec = self.decoder(z)
         return dec
 
     def init_from_ckpt(self, path, ignore_keys=None):

@@ -7,6 +7,7 @@ import torch
 import wandb 
 import logging 
 from logging import getLogger as get_logger
+import time
 from tqdm import tqdm 
 from PIL import Image
 import torch.nn.functional as F
@@ -234,10 +235,11 @@ def main():
         vae.eval()
         
     # Note: this is for cfg
+    
     class_embedder = None
     if args.use_cfg:
-        # TODO: 
-        class_embedder = ClassEmbedder(None)
+        # TODO (SOLVED): build the embedder (embed_dim must equal the UNet c_dim = args.unet_ch)
+        class_embedder = ClassEmbedder(embed_dim=args.unet_ch, n_classes=args.num_classes)
         
     # send to device
     unet = unet.to(device)
@@ -331,7 +333,8 @@ def main():
         
         
         loss_m = AverageMeter()
-        
+        epoch_start = time.time()  # wall-clock start of the training loop for this epoch
+
         unet.train()
         scheduler.train()
         if class_embedder is not None:
@@ -348,8 +351,9 @@ def main():
             
             # NOTE: this is for latent DDPM 
             if vae is not None:
-                # use vae to encode images as latents
-                images = None 
+                # TODO (SOLVED): use vae to encode images as latents
+                # Encode [B,3,128,128] -> sampled latent [B,3,32,32] (encode is already no_grad)
+                images = vae.encode(images)
                 # NOTE: do not change  this line, this is to ensure the latent has unit std
                 images = images * 0.1845
             
@@ -358,8 +362,9 @@ def main():
             
             # NOTE: this is for CFG
             if class_embedder is not None:
-                # TODO: use class embedder to get class embeddings
-                class_emb = None 
+                # TODO (SOLVED): use class embedder to get class embeddings
+                # Labels [B] -> embeddings [B, c_dim] (random label dropout happens in train mode)
+                class_emb = class_embedder(labels)
             else:
                 # NOTE: if not cfg, set class_emb to None
                 class_emb = None
@@ -400,6 +405,12 @@ def main():
             if step % 100 == 0 and is_primary(args):
                 logger.info(f"Epoch {epoch+1}/{args.num_epochs}, Step {step}/{num_update_steps_per_epoch}, Loss {loss.item()} ({loss_m.avg})")
                 wandb_logger.log({'loss': loss_m.avg, 'lr': optimizer.param_groups[0]['lr']})
+
+        # report training time per epoch (excludes validation sampling below)
+        if is_primary(args):
+            epoch_time = time.time() - epoch_start
+            logger.info(f"Epoch {epoch+1} train time: {epoch_time:.1f}s ({epoch_time/60:.2f} min)")
+            wandb_logger.log({'epoch_time_s': epoch_time})
 
         # validation
         # send unet to evaluation mode

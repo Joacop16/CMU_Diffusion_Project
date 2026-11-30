@@ -1,0 +1,17 @@
+# dry run (100 images; the FID of 100 images is meaningless, this only tests the code)
+sbatch --time=00:30:00 CRC_eval.sh keep/checkpoint_epoch_44.pth ddim 10 --num_eval_images 100
+
+# real runs (5,000 images each)
+sbatch CRC_eval.sh keep/checkpoint_epoch_44.pth ddim 10
+sbatch CRC_eval.sh keep/checkpoint_epoch_44.pth ddim 50
+sbatch CRC_eval.sh keep/checkpoint_epoch_44.pth ddim 100
+sbatch CRC_eval.sh keep/checkpoint_epoch_44.pth ddpm 200
+
+# dry run (100 images; the FID of 100 images is meaningless, this only tests the code)
+sbatch --time=00:30:00 CRC_eval.sh /ix1/jmendoza-arenas/jop204/CMU_Diffusion_Project/experiments/exp-1-ddpm_baseline/checkpoints/checkpoint_epoch_44.pth ddim 10 --num_eval_images 100
+
+# real runs (5,000 images each)
+sbatch CRC_eval.sh /ix1/jmendoza-arenas/jop204/CMU_Diffusion_Project/experiments/exp-1-ddpm_baseline/checkpoints/checkpoint_epoch_44.pth ddim 10
+sbatch CRC_eval.sh /ix1/jmendoza-arenas/jop204/CMU_Diffusion_Project/experiments/exp-1-ddpm_baseline/checkpoints/checkpoint_epoch_44.pth ddim 50
+sbatch CRC_eval.sh /ix1/jmendoza-arenas/jop204/CMU_Diffusion_Project/experiments/exp-1-ddpm_baseline/checkpoints/checkpoint_epoch_44.pth ddim 100
+sbatch CRC_eval.sh /ix1/jmendoza-arenas/jop204/CMU_Diffusion_Project/experiments/exp-1-ddpm_baseline/checkpoints/checkpoint_epoch_44.pth ddpm 200

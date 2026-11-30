@@ -20,10 +20,12 @@ clip_sample_range: 1.0
 mixed_precision: bf16
 grad_clip: 1.0
 prediction_type: epsilon
-unet_in_size: 128
-unet_in_ch: 3
+
+latent_ddpm: true          # encode with the pretrained VAE before diffusion
+unet_in_size: 32           # latent resolution (128 / 4)
+unet_in_ch: 3              # latent channels (z_channels)
 unet_ch: 128
 unet_num_res_blocks: 2
-unet_ch_mult: [1, 2, 2, 4]
-unet_attn: [2, 3]
+unet_ch_mult: [1, 2, 2, 4] # feature maps: 32, 16, 8, 4
+unet_attn: [1, 2]          # attention at 16x16 and 8x8 (skip 32x32: 1024 tokens is costly)
 unet_dropout: 0.0
