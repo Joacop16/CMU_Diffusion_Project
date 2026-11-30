@@ -1,2 +1,11 @@
 data/train/n01440764/n01440764_18.JPEG
+data/experiments/
+imagenet100_128x128.tar.gz
 data/
+wandb/
+logs/
+__pycache__/
+*.pyc
+keep/
+experiments/
+tiny/
