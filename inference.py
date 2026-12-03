@@ -209,9 +209,18 @@ def main():
     out_dir = os.path.join(os.path.dirname(os.path.abspath(args.ckpt)), '..', 'samples')
     os.makedirs(out_dir, exist_ok=True)
     grid = make_grid(torch.cat(all_images)[:64], nrow=8)
-    grid_path = os.path.join(out_dir, f"{os.path.splitext(os.path.basename(args.ckpt))[0]}_{sampler_name}_{args.num_inference_steps}steps.png")
+    # tag the filename with the guidance scale so sweep jobs do not overwrite each other
+    w_tag = f"_w{args.cfg_guidance_scale}" if args.use_cfg else ""
+    grid_path = os.path.join(out_dir, f"{os.path.splitext(os.path.basename(args.ckpt))[0]}_{sampler_name}_{args.num_inference_steps}steps{w_tag}.png")
     Image.fromarray(grid.permute(1, 2, 0).numpy()).save(grid_path)
     logger.info(f"Saved sample grid to {grid_path}")
+    
+    # with CFG the first 64 images only cover classes 0-1, so also save one sample per class
+    if args.use_cfg:
+        per_class = torch.stack([imgs[0] for imgs in all_images])
+        per_class_path = grid_path.replace('.png', '_perclass.png')
+        Image.fromarray(make_grid(per_class, nrow=10).permute(1, 2, 0).numpy()).save(per_class_path)
+        logger.info(f"Saved per-class grid to {per_class_path}")
     
     # load validation images as reference batch
     val_dir = resolve_val_dir(args)
