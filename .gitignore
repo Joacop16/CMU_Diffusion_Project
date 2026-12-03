@@ -9,3 +9,5 @@ __pycache__/
 keep/
 experiments/
 tiny/
+pretrained/
+vae_recon_check.png
