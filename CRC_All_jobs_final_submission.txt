@@ -20,3 +20,9 @@ sbatch --job-name=ev_cfg_e200_w1.5     CRC_eval.sh /ix1/jmendoza-arenas/jop204/C
 sbatch --job-name=ev_cfg_e200_w2.0     CRC_eval.sh /ix1/jmendoza-arenas/jop204/CMU_Diffusion_Project/experiments/exp-9-latent_cfg_e200/checkpoints/checkpoint_epoch_199.pth ddim 50 --use_cfg true --cfg_guidance_scale 2.0
 sbatch --job-name=ev_cfg_e200_w3.0     CRC_eval.sh /ix1/jmendoza-arenas/jop204/CMU_Diffusion_Project/experiments/exp-9-latent_cfg_e200/checkpoints/checkpoint_epoch_199.pth ddim 50 --use_cfg true --cfg_guidance_scale 3.0
 sbatch --job-name=ev_cfg_e200_w5.0     CRC_eval.sh /ix1/jmendoza-arenas/jop204/CMU_Diffusion_Project/experiments/exp-9-latent_cfg_e200/checkpoints/checkpoint_epoch_199.pth ddim 50 --use_cfg true --cfg_guidance_scale 5.0
+
+
+sbatch --job-name=grid_cfg_e200_w1.0 CRC_eval.sh /ix1/jmendoza-arenas/jop204/CMU_Diffusion_Project/experiments/exp-9-latent_cfg_e200/checkpoints/checkpoint_epoch_199.pth ddim 50 --use_cfg true --cfg_guidance_scale 1.0
+sbatch --job-name=grid_cfg_e200_w3.0 CRC_eval.sh /ix1/jmendoza-arenas/jop204/CMU_Diffusion_Project/experiments/exp-9-latent_cfg_e200/checkpoints/checkpoint_epoch_199.pth ddim 50 --use_cfg true --cfg_guidance_scale 3.0
+sbatch --job-name=grid_cfg_e200_w5.0 CRC_eval.sh /ix1/jmendoza-arenas/jop204/CMU_Diffusion_Project/experiments/exp-9-latent_cfg_e200/checkpoints/checkpoint_epoch_199.pth ddim 50 --use_cfg true --cfg_guidance_scale 5.0
+sbatch --job-name=ev_cfg_e200_w4.0 CRC_eval.sh /ix1/jmendoza-arenas/jop204/CMU_Diffusion_Project/experiments/exp-9-latent_cfg_e200/checkpoints/checkpoint_epoch_199.pth ddim 50 --use_cfg true --cfg_guidance_scale 4.0
