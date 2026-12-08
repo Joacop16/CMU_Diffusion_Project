@@ -10,6 +10,11 @@ Carnegie Mellon University, 11-685 Introduction to Deep Learning, Fall 2026
 
 ▶️ **Project video:** https://youtu.be/-f_cYSqlTSk
 
+<p align="center">
+  <img src="figs/cfg_e200_w3.0_perclass.png" width="600" alt="One sample per class from the class-conditional latent model">
+</p>
+<p align="center"><em>One sample for each of the 100 ImageNet-100 classes from our best model: latent DDPM + classifier-free guidance (200 epochs, w = 3, DDIM 50 steps, FID 27.17).</em></p>
+
 ---
 
 ## Overview
@@ -61,6 +66,12 @@ Class-conditional rows use labels and are not directly comparable with unconditi
 
 Sampling time grows linearly with the number of steps (about 44.5 s per step for 5,000 images). The full 1000-step DDPM chain was not evaluated, as it would take about 12 hours.
 
+| DDPM, 200 steps | DDIM, 100 steps |
+|---|---|
+| <img src="figs/checkpoint_epoch_44_ddpm_200steps.png" width="380"> | <img src="figs/checkpoint_epoch_44_ddim_100steps.png" width="380"> |
+
+*Pixel-space samples from the epoch-44 checkpoint: natural textures, but objects are often distorted.*
+
 ### Classifier-free guidance sweep (latent, DDIM-50)
 
 | w | FID ↓ (50 ep) | IS ↑ (50 ep) | FID ↓ (200 ep) | IS ↑ (200 ep) |
@@ -74,6 +85,12 @@ Sampling time grows linearly with the number of steps (about 44.5 s per step for
 
 w = 1 is conditional sampling without guidance mixing. Guidance doubles the U-Net calls per step, so sampling takes about 1.7× longer.
 
+| w = 1 | w = 3 | w = 5 |
+|---|---|---|
+| <img src="figs/cfg_e200_w1.0_perclass.png" width="260"> | <img src="figs/cfg_e200_w3.0_perclass.png" width="260"> | <img src="figs/cfg_e200_w5.0_perclass.png" width="260"> |
+
+*One sample per class (classes 0–99, row-major), 200-epoch model, same seed. Stronger guidance makes classes more recognizable but less diverse.*
+
 ### Latent ablations
 
 | Factor | Setting | FID ↓ | IS ↑ |
@@ -84,6 +101,12 @@ w = 1 is conditional sampling without guidance mixing. Guidance doubles the U-Ne
 | | cosine | 89.40 | 8.42 ± 0.33 |
 | Schedule, clip ±5 (50 ep) | linear | 96.99 | 8.17 ± 0.30 |
 | | cosine | 89.68 | 8.40 ± 0.34 |
+
+### Pixel vs latent samples (unconditional, DDIM-50, same seed)
+
+| Pixel, 50 ep | Latent linear, 50 ep | Latent cosine, 50 ep | Latent linear, 200 ep |
+|---|---|---|---|
+| <img src="figs/pixel_e50_ddim_50steps.png" width="190"> | <img src="figs/latent_uncond_e50_ddim_50steps.png" width="190"> | <img src="figs/latent_cosine_e50_ddim_50steps.png" width="190"> | <img src="figs/latent_uncond_e200_ddim_50steps.png" width="190"> |
 
 ### Training cost (one A40, batch size 64, bf16)
 
