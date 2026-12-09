@@ -1,0 +1,32 @@
+Host: mems-n0.crc.pitt.edu | Job: 4849201 | Start: Mon Nov 30 04:00:55 PM EST 2026
+Python: /ix1/jmendoza-arenas/jop204/envs/ddpm/bin/python
+name, memory.total [MiB]
+NVIDIA A40, 46068 MiB
+SLURM_NTASKS=1  WANDB_MODE=online
+usage: train.py [-h] [--config CONFIG] [--device DEVICE] [--data_dir DATA_DIR]
+                [--val_dir VAL_DIR] [--image_size IMAGE_SIZE]
+                [--batch_size BATCH_SIZE] [--num_workers NUM_WORKERS]
+                [--num_classes NUM_CLASSES] [--run_name RUN_NAME]
+                [--output_dir OUTPUT_DIR] [--num_epochs NUM_EPOCHS]
+                [--learning_rate LEARNING_RATE] [--weight_decay WEIGHT_DECAY]
+                [--grad_clip GRAD_CLIP] [--seed SEED]
+                [--mixed_precision {fp16,bf16,fp32,none}]
+                [--num_train_timesteps NUM_TRAIN_TIMESTEPS]
+                [--num_inference_steps NUM_INFERENCE_STEPS]
+                [--beta_start BETA_START] [--beta_end BETA_END]
+                [--beta_schedule BETA_SCHEDULE]
+                [--variance_type VARIANCE_TYPE]
+                [--prediction_type PREDICTION_TYPE]
+                [--clip_sample CLIP_SAMPLE]
+                [--clip_sample_range CLIP_SAMPLE_RANGE]
+                [--unet_in_size UNET_IN_SIZE] [--unet_in_ch UNET_IN_CH]
+                [--unet_ch UNET_CH]
+                [--unet_ch_mult UNET_CH_MULT [UNET_CH_MULT ...]]
+                [--unet_attn UNET_ATTN [UNET_ATTN ...]]
+                [--unet_num_res_blocks UNET_NUM_RES_BLOCKS]
+                [--unet_dropout UNET_DROPOUT] [--latent_ddpm LATENT_DDPM]
+                [--use_cfg USE_CFG] [--cfg_guidance_scale CFG_GUIDANCE_SCALE]
+                [--use_ddim USE_DDIM] [--ckpt CKPT] [--eval_real EVAL_REAL]
+                [--num_eval_images NUM_EVAL_IMAGES]
+train.py: error: Cannot read config configs/ddpm_latent.yaml: [Errno 2] No such file or directory: 'configs/ddpm_latent.yaml'
+End: Mon Nov 30 04:01:10 PM EST 2026

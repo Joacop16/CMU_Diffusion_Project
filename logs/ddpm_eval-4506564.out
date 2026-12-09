@@ -1,0 +1,28 @@
+10/22/2026 19:26:12 - INFO - __main__ - Creating model
+10/22/2026 19:26:13 - INFO - __main__ - Number of parameters: 74.05M
+loading checkpoint
+loading unet
+loading scheduler
+10/22/2026 19:26:21 - INFO - __main__ - ***** Running Infrence *****
+  0%|          | 0/1 [00:00<?, ?it/s]
+  0%|          | 0/10 [00:00<?, ?it/s][A
+ 10%|█         | 1/10 [00:02<00:23,  2.56s/it][A
+ 20%|██        | 2/10 [00:03<00:12,  1.57s/it][A
+ 30%|███       | 3/10 [00:04<00:08,  1.26s/it][A
+ 40%|████      | 4/10 [00:05<00:06,  1.11s/it][A
+ 50%|█████     | 5/10 [00:06<00:05,  1.03s/it][A
+ 60%|██████    | 6/10 [00:06<00:03,  1.02it/s][A
+ 70%|███████   | 7/10 [00:07<00:02,  1.05it/s][A
+ 80%|████████  | 8/10 [00:08<00:01,  1.08it/s][A
+ 90%|█████████ | 9/10 [00:09<00:00,  1.09it/s][A
+100%|██████████| 10/10 [00:10<00:00,  1.10it/s][A100%|██████████| 10/10 [00:10<00:00,  1.05s/it]
+100%|██████████| 1/1 [00:10<00:00, 10.70s/it]100%|██████████| 1/1 [00:10<00:00, 10.70s/it]
+10/22/2026 19:26:31 - INFO - __main__ - Sampling with ddim (10 steps): 100 images in 10.7s (0.107s/image)
+10/22/2026 19:26:31 - INFO - __main__ - Saved sample grid to /ix1/jmendoza-arenas/jop204/CMU_Diffusion_Project/experiments/exp-1-ddpm_baseline/checkpoints/../samples/checkpoint_epoch_44_ddim_10steps.png
+Downloading: "https://github.com/toshas/torch-fidelity/releases/download/v0.2.0/weights-inception-2015-12-05-6726825d.pth" to /ihome/jmendoza-arenas/jop204/.cache/torch/hub/checkpoints/weights-inception-2015-12-05-6726825d.pth
+  0%|          | 0.00/91.2M [00:00<?, ?B/s]  9%|▉         | 8.00M/91.2M [00:00<00:01, 83.8MB/s] 30%|██▉       | 27.1M/91.2M [00:00<00:00, 152MB/s]  55%|█████▍    | 50.1M/91.2M [00:00<00:00, 192MB/s] 75%|███████▌  | 68.5M/91.2M [00:00<00:00, 186MB/s] 95%|█████████▍| 86.4M/91.2M [00:00<00:00, 168MB/s]100%|██████████| 91.2M/91.2M [00:00<00:00, 168MB/s]
+/ix1/jmendoza-arenas/jop204/envs/ddpm/lib/python3.12/site-packages/torchmetrics/utilities/prints.py:43: UserWarning: Metric `InceptionScore` will save all extracted features in buffer. For large datasets this may lead to large memory footprint.
+  warnings.warn(*args, **kwargs)
+reference features:   0%|          | 0/50 [00:00<?, ?it/s]reference features:   2%|▏         | 1/50 [00:03<02:50,  3.47s/it]reference features:   6%|▌         | 3/50 [00:03<00:44,  1.07it/s]reference features:  10%|█         | 5/50 [00:03<00:22,  1.99it/s]reference features:  14%|█▍        | 7/50 [00:03<00:14,  3.06it/s]reference features:  18%|█▊        | 9/50 [00:04<00:13,  3.02it/s]reference features:  22%|██▏       | 11/50 [00:04<00:09,  4.04it/s]reference features:  26%|██▌       | 13/50 [00:04<00:07,  5.13it/s]reference features:  30%|███       | 15/50 [00:05<00:05,  6.22it/s]reference features:  34%|███▍      | 17/50 [00:06<00:10,  3.03it/s]reference features:  38%|███▊      | 19/50 [00:06<00:08,  3.59it/s]reference features:  40%|████      | 20/50 [00:07<00:07,  3.85it/s]reference features:  44%|████▍     | 22/50 [00:07<00:05,  4.96it/s]reference features:  48%|████▊     | 24/50 [00:07<00:04,  6.07it/s]reference features:  50%|█████     | 25/50 [00:08<00:08,  2.93it/s]reference features:  54%|█████▍    | 27/50 [00:09<00:08,  2.82it/s]reference features:  58%|█████▊    | 29/50 [00:09<00:05,  3.76it/s]reference features:  62%|██████▏   | 31/50 [00:09<00:03,  4.79it/s]reference features:  66%|██████▌   | 33/50 [00:11<00:07,  2.43it/s]reference features:  70%|███████   | 35/50 [00:11<00:05,  2.83it/s]reference features:  74%|███████▍  | 37/50 [00:11<00:03,  3.68it/s]reference features:  78%|███████▊  | 39/50 [00:12<00:02,  4.62it/s]reference features:  82%|████████▏ | 41/50 [00:13<00:03,  2.70it/s]reference features:  86%|████████▌ | 43/50 [00:14<00:02,  3.00it/s]reference features:  90%|█████████ | 45/50 [00:14<00:01,  3.84it/s]reference features:  94%|█████████▍| 47/50 [00:14<00:00,  4.79it/s]reference features:  98%|█████████▊| 49/50 [00:15<00:00,  2.82it/s]reference features: 100%|██████████| 50/50 [00:15<00:00,  3.13it/s]
+generated features:   0%|          | 0/1 [00:00<?, ?it/s]generated features: 100%|██████████| 1/1 [00:00<00:00, 19.17it/s]
+10/22/2026 19:27:19 - INFO - __main__ - [ddim, 10 steps] N=100 FID: 207.669 IS: 3.805 +- 0.533

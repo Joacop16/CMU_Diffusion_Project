@@ -1,0 +1,18 @@
+10/22/2026 19:23:35 - INFO - __main__ - Creating model
+10/22/2026 19:23:36 - INFO - __main__ - Number of parameters: 74.05M
+loading checkpoint
+Traceback (most recent call last):
+  File "/ix1/jmendoza-arenas/jop204/CMU_Diffusion_Project/inference.py", line 226, in <module>
+    main()
+  File "/ix1/jmendoza-arenas/jop204/CMU_Diffusion_Project/inference.py", line 165, in main
+    load_checkpoint(unet, scheduler, vae=vae, class_embedder=class_embedder, checkpoint_path=args.ckpt)
+  File "/ix1/jmendoza-arenas/jop204/CMU_Diffusion_Project/utils/checkpoint.py", line 9, in load_checkpoint
+    checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ix1/jmendoza-arenas/jop204/envs/ddpm/lib/python3.12/site-packages/torch/serialization.py", line 1486, in load
+    with _open_zipfile_reader(opened_file) as opened_zipfile:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/ix1/jmendoza-arenas/jop204/envs/ddpm/lib/python3.12/site-packages/torch/serialization.py", line 771, in __init__
+    super().__init__(torch._C.PyTorchFileReader(name_or_buffer))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: PytorchStreamReader failed reading zip archive: failed finding central directory
